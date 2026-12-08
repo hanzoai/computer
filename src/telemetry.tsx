@@ -26,7 +26,17 @@ const DOMAINS = [
   'pay.hanzo.ai',
 ];
 
-const Banner = lazy(() => import('./banner'));
+/**
+ * The banner is optional: if its chunk can't load (a stale tab after a deploy),
+ * the page renders without it instead of failing. src/chunk-recovery reloads
+ * such a tab once to pick up the current chunks.
+ */
+const NoBanner = () => null;
+const Banner = lazy(() =>
+  import('./banner')
+    .then((m) => m ?? { default: NoBanner })
+    .catch(() => ({ default: NoBanner })),
+);
 
 function Pageview() {
   usePageview(useLocation().pathname);
