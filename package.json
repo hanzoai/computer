@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "test:debug": "playwright test --debug"
+    "test:debug": "playwright test --debug",
+    "test:unit": "node --test src/chunk-recovery.test.ts"
   },
   "dependencies": {
     "@hanzo/event": "0.3.66",
